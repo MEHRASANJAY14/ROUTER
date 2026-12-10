@@ -252,7 +252,8 @@
   });
 
   window.addEventListener('message', function(event) {
-    if (event.source !== document.getElementById('submitFrame').contentWindow) return;
+    // Apps Script HTMLService may send the message from a nested frame.
+    // Validate our unique message marker rather than requiring a specific source frame.
     const message = event.data;
     if (!message || message.mpgbRouterReceipt !== true || !message.result) return;
 
