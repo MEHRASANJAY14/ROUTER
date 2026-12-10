@@ -265,7 +265,15 @@
     if (r.success) {
       setStatus(r.message || 'Submission completed.', 'success');
       let links = '<strong>Receipt No.: ' + escapeHtml(r.receiptNo || '') + '</strong><br>';
-      if (r.pdfUrl) links += '<a href="' + escapeAttr(r.pdfUrl) + '" target="_blank" rel="noopener">Open / Download Acknowledgement PDF</a>';
+      if (r.pdfBase64) {
+        const binary = atob(r.pdfBase64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        const pdfBlob = new Blob([bytes], {type: 'application/pdf'});
+        const pdfUrl = URL.createObjectURL(pdfBlob);
+        const pdfName = r.pdfFileName || ((r.receiptNo || 'Router-Receipt') + '.pdf');
+        links += '<a id="downloadReceiptPdf" href="' + pdfUrl + '" download="' + escapeAttr(pdfName) + '">Download Acknowledgement PDF</a>';
+      }
       if (r.photoUrl) links += '<br><a href="' + escapeAttr(r.photoUrl) + '" target="_blank" rel="noopener">View Uploaded Photo</a>';
       resultBox.innerHTML = links;
       resultBox.style.display = 'block';
