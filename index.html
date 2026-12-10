@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Old Router Collection | MPGB</title>
+
+  <style>
+    :root {
+      --green: #006633;
+      --dark-green: #004d26;
+      --light: #eaf5ee;
+      --border: #d8e2dc;
+      --text: #24352b;
+      --muted: #64756a;
+      --red: #c62828;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f3f7f4;
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: var(--green);
+      color: white;
+      padding: 22px 18px;
+      border-radius: 12px 12px 0 0;
+      text-align: center;
+    }
+
+    .header h2 {
+      margin: 0 0 7px;
+      font-size: 22px;
+    }
+
+    .header p {
+      margin: 4px 0;
+      font-size: 13px;
+    }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.07);
+    }
+
+    .section-title {
+      color: var(--green);
+      font-size: 16px;
+      font-weight: bold;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 9px;
+      margin: 5px 0 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 7px;
+    }
+
+    .required {
+      color: var(--red);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px rgba(0,102,51,.09);
+    }
+
+    input[readonly] {
+      background: #f0f5f1;
+      font-weight: bold;
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .photo-box {
+      border: 2px dashed #b8cfc0;
+      background: #f8fbf9;
+      padding: 18px;
+      border-radius: 9px;
+      text-align: center;
+    }
+
+    .photo-box input {
+      border: none;
+      padding: 8px;
+    }
+
+    #photoPreview {
+      display: none;
+      max-width: 100%;
+      max-height: 230px;
+      margin: 15px auto 0;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      padding: 15px;
+      background: var(--green);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .btn:hover {
+      background: var(--dark-green);
+    }
+
+    .btn:disabled {
+      background: #91a99a;
+      cursor: not-allowed;
+    }
+
+    .status {
+      display: none;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 18px;
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .success {
+      display: block;
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      color: #1b5e20;
+    }
+
+    .error {
+      display: block;
+      background: #ffebee;
+      border: 1px solid #ef9a9a;
+      color: #b71c1c;
+    }
+
+    .loading {
+      display: block;
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      color: #795548;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 18px;
+      line-height: 1.7;
+    }
+
+    .footer strong {
+      color: var(--green);
+    }
+
+    @media(max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+
+      .card {
+        padding: 17px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .full {
+        grid-column: auto;
+      }
+
+      .header h2 {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h2>MADHYA PRADESH GRAMIN BANK</h2>
+    <p><strong>REGIONAL OFFICE, JABALPUR</strong></p>
+    <p>OLD CISCO ROUTER COLLECTION PORTAL</p>
+  </div>
+
+  <div class="card">
+
+    <form id="routerForm">
+
+      <div class="section-title">Branch Details</div>
+
+      <div class="form-grid">
+
+        <div class="field full">
+          <label>Select Branch <span class="required">*</span></label>
+          <select id="branch" required onchange="setBranchDetails()">
+            <option value="">-- Select Branch --</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>SOL ID</label>
+          <input type="text" id="solId" readonly required>
+        </div>
+
+        <div class="field">
+          <label>Branch Name</label>
+          <input type="text" id="branchName" readonly required>
+        </div>
+
+      </div>
+
+      <div class="section-title">Router Details</div>
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Router Make</label>
+          <input type="text" id="make" value="Cisco" readonly>
+        </div>
+
+        <div class="field">
+          <label>Model Number <span class="required">*</span></label>
+          <input type="text" id="modelNo" required
+                 placeholder="Enter model number">
+        </div>
+
+        <div class="field">
+          <label>Serial Number <span class="required">*</span></label>
+          <input type="text" id="serialNo" required
+                 placeholder="Enter serial number">
+        </div>
+
+        <div class="field">
+          <label>Router Condition <span class="required">*</span></label>
+          <select id="condition" required>
+            <option value="">-- Select Condition --</option>
+            <option value="Working">Working</option>
+            <option value="Faulty">Faulty</option>
+            <option value="Damaged">Damaged</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Quantity <span class="required">*</span></label>
+          <input type="number" id="quantity" value="1"
+                 min="1" max="100" required>
+        </div>
+
+        <div class="field">
+          <label>Remarks</label>
+          <input type="text" id="remarks"
+                 placeholder="Enter remarks, if any">
+        </div>
+
+      </div>
+
+      <div class="section-title">Router Photograph</div>
+
+      <div class="photo-box">
+        <label>Upload Router Photograph <span class="required">*</span></label>
+        <input type="file" id="photo" accept="image/jpeg,image/png,image/webp"
+               required onchange="previewPhoto()">
+        <div class="hint">
+          JPG, PNG or WEBP format. Maximum file size: 5 MB.
+        </div>
+        <img id="photoPreview" alt="Router photograph preview">
+      </div>
+
+      <button type="submit" class="btn" id="submitBtn">
+        SUBMIT ROUTER RECEIPT
+      </button>
+
+      <div id="status" class="status"></div>
+
+    </form>
+
+  </div>
+
+  <div class="footer">
+    <strong>IT & FI DEPARTMENT</strong><br>
+    Regional Office, Jabalpur<br>
+    Maintained and Developed by Sanjay Mehra
+  </div>
+
+</div>
+
+<script>
+
+  // Branch master
+  const branches = [
+    ["12000","REGIONAL OFFICE JABALPUR"],
+    ["12010","JABALPUR"],
+    ["12020","RANJHI"],
+    ["12030","SIHORA (JBP)"],
+    ["12040","KHITOLA BAZAR"],
+    ["12050","SAHAJPUR"],
+    ["12060","SHAHPURA (JBP)"],
+    ["12070","PANAGAR"],
+    ["12080","LAMKANA"],
+    ["12090","ADHARTAL JABALPUR"],
+    ["12100","PATAN"],
+    ["12110","MANJHOLI"],
+    ["12120","PISANHARI MADHIYA"],
+    ["12130","EKTA CHOUK, UKHARIROAD"],
+    ["12140","KARMETA GRAM"],
+    ["12150","BARGI"],
+    ["12160","GWARIGHAT ROAD"],
+    ["12170","BILHARI"],
+    ["12180","KUA"],
+    ["12190","KYMORE"],
+    ["12200","DEORA KALA"],
+    ["12210","VILAYAT KALA"],
+    ["12220","DASHARMAN"],
+    ["12230","AMGAWAN"],
+    ["12240","KATNI"],
+    ["12250","DEORI TOLA"],
+    ["12260","UMARIYAPAN"],
+    ["12270","BADWARA"],
+    ["12280","VIJAY RAGHAVGARH"],
+    ["12290","KHIRHANI DURGA CHOWK"],
+    ["12300","BARAHI"],
+    ["12310","BAHORIBAND"],
+    ["12320","NARSINGHPUR"],
+    ["12330","STATION GANJ NARSINGHPUR"],
+    ["12340","AMGAON BADA"],
+    ["12350","KANWAS"],
+    ["12360","PANARI"],
+    ["12370","BOHANI"],
+    ["12380","KARELI"],
+    ["12390","BAGASPUR"],
+    ["12400","SAIKHEDA"],
+    ["12410","CHICHALI"],
+    ["12420","BARAHATA"],
+    ["12430","KAMTI IMALYA"],
+    ["12440","SINGHPUR BADA"],
+    ["12450","GADARWARA"],
+    ["12460","DEORI LOLRI"],
+    ["12470","NARSINGHPUR BASTI"],
+    ["12480","KARAKBEL"],
+    ["12490","SOORWARI"],
+    ["12500","TENDUKHEDA"],
+    ["12510","GOTEGAON"],
+    ["12520","COLLECTORATE, NARSINGHPUR"],
+    ["12530","ADARSH SHIKSHAN SAMITI, KARELI"]
+  ];
+
+  // Populate branch dropdown
+  function loadBranches() {
+    const dropdown = document.getElementById("branch");
+
+    branches.forEach(function(item) {
+      const option = document.createElement("option");
+      option.value = item[0];
+      option.textContent = item[0] + " - " + item[1];
+      dropdown.appendChild(option);
+    });
+  }
+
+  // Autofill SOL ID and branch name
+  function setBranchDetails() {
+    const solId = document.getElementById("branch").value;
+    const selected = branches.find(function(item) {
+      return item[0] === solId;
+    });
+
+    document.getElementById("solId").value =
+      selected ? selected[0] : "";
+
+    document.getElementById("branchName").value =
+      selected ? selected[1] : "";
+  }
+
+  // Photo preview and validation
+  function previewPhoto() {
+    const file = document.getElementById("photo").files[0];
+    const preview = document.getElementById("photoPreview");
+    const status = document.getElementById("status");
+
+    status.className = "status";
+    status.textContent = "";
+
+    if (!file) {
+      preview.style.display = "none";
+      return;
+    }
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      showError("Please upload JPG, PNG or WEBP image only.");
+      document.getElementById("photo").value = "";
+      preview.style.display = "none";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      showError("Photograph size must not exceed 5 MB.");
+      document.getElementById("photo").value = "";
+      preview.style.display = "none";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+      preview.src = event.target.result;
+      preview.style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+  }
+
+  function showError(message) {
+    const status = document.getElementById("status");
+    status.className = "status error";
+    status.textContent = message;
+  }
+
+  // Convert photo to Base64
+  function getPhotoData(file) {
+    return new Promise(function(resolve, reject) {
+      const reader = new FileReader();
+
+      reader.onload = function(event) {
+        const result = event.target.result;
+        resolve({
+          name: file.name,
+          mimeType: file.type,
+          data: result.split(",")[1]
+        });
+      };
+
+      reader.onerror = function() {
+        reject(new Error("Unable to read photograph."));
+      };
+
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Form submission
+  document.getElementById("routerForm")
+    .addEventListener("submit", async function(event) {
+
+      event.preventDefault();
+
+      const button = document.getElementById("submitBtn");
+      const status = document.getElementById("status");
+      const photo = document.getElementById("photo").files[0];
+
+      if (!document.getElementById("solId").value) {
+        showError("Please select a branch.");
+        return;
+      }
+
+      if (!photo) {
+        showError("Please upload router photograph.");
+        return;
+      }
+
+      if (photo.size > 5 * 1024 * 1024) {
+        showError("Photograph size must not exceed 5 MB.");
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "SUBMITTING...";
+
+      status.className = "status loading";
+      status.textContent = "Please wait. Router receipt is being generated...";
+
+      try {
+
+        const photoData = await getPhotoData(photo);
+
+        const formData = {
+          solId: document.getElementById("solId").value,
+          branchName: document.getElementById("branchName").value,
+          make: "Cisco",
+          modelNo: document.getElementById("modelNo").value.trim(),
+          serialNo: document.getElementById("serialNo").value.trim(),
+          condition: document.getElementById("condition").value,
+          quantity: document.getElementById("quantity").value,
+          remarks: document.getElementById("remarks").value.trim(),
+          photo: photoData
+        };
+
+        google.script.run
+          .withSuccessHandler(function(response) {
+
+            button.disabled = false;
+            button.textContent = "SUBMIT ROUTER RECEIPT";
+
+            if (!response || response.success === false) {
+              showError(
+                response && response.message
+                  ? response.message
+                  : "Receipt could not be generated."
+              );
+              return;
+            }
+
+            status.className = "status success";
+
+            status.innerHTML =
+              "<strong>Router receipt submitted successfully!</strong><br>" +
+              "Receipt No: " + escapeHtml(response.receiptNo || "") +
+              "<br>Photo: " + escapeHtml(response.photoName || "") +
+              "<br><br>" +
+              (response.pdfUrl
+                ? '<a href="' + safeUrl(response.pdfUrl) +
+                  '" target="_blank" rel="noopener">Download Acknowledgement Receipt (PDF)</a><br>'
+                : "") +
+              (response.photoUrl
+                ? '<a href="' + safeUrl(response.photoUrl) +
+                  '" target="_blank" rel="noopener">View Router Photograph</a>'
+                : "");
+
+            document.getElementById("routerForm").reset();
+            document.getElementById("solId").value = "";
+            document.getElementById("branchName").value = "";
+            document.getElementById("photoPreview").style.display = "none";
+
+          })
+          .withFailureHandler(function(error) {
+
+            button.disabled = false;
+            button.textContent = "SUBMIT ROUTER RECEIPT";
+
+            showError(
+              error && error.message
+                ? error.message
+                : "Server error. Please try again."
+            );
+
+          })
+          .submitReceipt(formData);
+
+      } catch(error) {
+
+        button.disabled = false;
+        button.textContent = "SUBMIT ROUTER RECEIPT";
+        showError(error.message || "Unable to process photograph.");
+
+      }
+
+    });
+
+  // Safely display server-provided text
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[char];
+    });
+  }
+
+  function safeUrl(value) {
+    try {
+      const url = new URL(value);
+      if (url.protocol === "https:" || url.protocol === "http:") {
+        return escapeHtml(url.href);
+      }
+    } catch(error) {}
+    return "#";
+  }
+
+  // Initialize
+  loadBranches();
+
+</script>
+
+</body>
+</html>
