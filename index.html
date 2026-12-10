@@ -116,6 +116,7 @@
   const submitBtn = document.getElementById('submitBtn');
   const resultBox = document.getElementById('result');
   let submitting = false;
+  let submitWatchdog = null;
 
   function setStatus(message, type) {
     statusEl.textContent = message || '';
@@ -159,11 +160,32 @@
     document.head.appendChild(script);
   }
 
-  function fileToBase64(file) {
+  // Resize and compress photos before sending them to Apps Script.
+  // This significantly reduces upload and server processing time.
+  function compressPhoto(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result).split(',')[1]);
       reader.onerror = () => reject(new Error('Unable to read selected photo.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Unable to process selected photo.'));
+        img.onload = () => {
+          const maxSide = 1400;
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          resolve({
+            fileName: (file.name.replace(/\.[^.]+$/, '') || 'router-photo') + '.jpg',
+            mimeType: 'image/jpeg',
+            base64: dataUrl.split(',')[1]
+          });
+        };
+        img.src = reader.result;
+      };
       reader.readAsDataURL(file);
     });
   }
@@ -196,11 +218,8 @@
     try {
       let photo = null;
       if (photoFile) {
-        photo = {
-          fileName: photoFile.name,
-          mimeType: photoFile.type,
-          base64: await fileToBase64(photoFile)
-        };
+        setStatus('Compressing photo and preparing submission. Please wait...');
+        photo = await compressPhoto(photoFile);
       }
 
       const payload = {
@@ -219,6 +238,12 @@
       document.getElementById('payloadField').value = JSON.stringify(payload);
       postForm.action = API_URL;
       postForm.submit();
+      clearTimeout(submitWatchdog);
+      submitWatchdog = setTimeout(() => {
+        if (submitting) {
+          setStatus('Server is still processing. Please wait a little longer; do not submit again.', 'error');
+        }
+      }, 30000);
     } catch (err) {
       submitting = false;
       submitBtn.disabled = false;
@@ -232,6 +257,7 @@
     if (!message || message.mpgbRouterReceipt !== true || !message.result) return;
 
     submitting = false;
+    clearTimeout(submitWatchdog);
     submitBtn.disabled = false;
     const r = message.result;
 
